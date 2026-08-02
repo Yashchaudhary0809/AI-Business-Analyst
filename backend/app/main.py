@@ -1,0 +1,40 @@
+from fastapi import FastAPI
+from fastapi.responses import JSONResponse
+
+from app.config import settings
+
+app = FastAPI(
+    title=settings.PROJECT_NAME,
+    version=settings.API_VERSION,
+    debug=settings.DEBUG,
+)
+
+
+@app.get("/health", tags=["Health"])
+def health_check():
+    return JSONResponse(
+        status_code=200,
+        content={
+            "status": "healthy",
+            "service": settings.PROJECT_NAME,
+            "version": settings.API_VERSION,
+        },
+    )
+
+
+@app.get("/", tags=["Root"])
+def root():
+    return {
+        "message": f"Welcome to {settings.PROJECT_NAME}"
+    }
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(
+        "app.main:app",
+        host="127.0.0.1",
+        port=8000,
+        reload=True,
+    )
