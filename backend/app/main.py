@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 
+from app.api.upload import router as upload_router
 from app.config import settings
 
 app = FastAPI(
@@ -8,6 +9,13 @@ app = FastAPI(
     version=settings.API_VERSION,
     debug=settings.DEBUG,
 )
+
+
+@app.get("/", tags=["Root"])
+def root():
+    return {
+        "message": f"Welcome to {settings.PROJECT_NAME}"
+    }
 
 
 @app.get("/health", tags=["Health"])
@@ -22,11 +30,8 @@ def health_check():
     )
 
 
-@app.get("/", tags=["Root"])
-def root():
-    return {
-        "message": f"Welcome to {settings.PROJECT_NAME}"
-    }
+# Register API Routers
+app.include_router(upload_router)
 
 
 if __name__ == "__main__":
