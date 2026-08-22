@@ -1,0 +1,9 @@
+product,region,sales_quantity,revenue,sales_date
+Paracetamol,North,120,24000,2026-07-01
+Paracetamol,South,95,19000,2026-07-02
+Ibuprofen,East,150,37500,2026-07-03
+Ibuprofen,West,130,32500,2026-07-04
+Vitamin C,North,210,42000,2026-07-05
+Vitamin C,South,180,36000,2026-07-06
+Antibiotic,East,90,54000,2026-07-07
+Antibiotic,West,80,48000,2026-07-08

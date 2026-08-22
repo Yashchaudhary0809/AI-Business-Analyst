@@ -1,6 +1,9 @@
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 
+from app.api import upload, dashboard, analytics, ai, reports
+from app.api.dashboard import router as dashboard_router
 from app.api.upload import router as upload_router
 from app.config import settings
 
@@ -8,6 +11,16 @@ app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.API_VERSION,
     debug=settings.DEBUG,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
@@ -31,7 +44,11 @@ def health_check():
 
 
 # Register API Routers
-app.include_router(upload_router)
+app.include_router(upload.router)
+app.include_router(dashboard.router)
+app.include_router(analytics.router)
+app.include_router(ai.router)
+app.include_router(reports.router)
 
 
 if __name__ == "__main__":
