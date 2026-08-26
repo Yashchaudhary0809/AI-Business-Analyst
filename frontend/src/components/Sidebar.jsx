@@ -5,8 +5,10 @@ import {
   Bot,
   FileText,
   Settings,
+  LogOut,
 } from "lucide-react";
-import { NavLink } from "react-router-dom";
+
+import { NavLink, useNavigate } from "react-router-dom";
 
 const menuItems = [
   { label: "Dashboard", icon: Home, path: "/dashboard" },
@@ -18,8 +20,16 @@ const menuItems = [
 ];
 
 function Sidebar() {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.removeItem("access_token");
+    navigate("/login", { replace: true });
+  };
+
   return (
     <aside className="w-64 min-h-screen bg-slate-900 text-white flex flex-col shadow-xl shrink-0">
+
       {/* Logo */}
       <div className="px-6 py-6 border-b border-slate-800">
         <div className="flex items-center gap-3">
@@ -58,14 +68,23 @@ function Sidebar() {
 
       {/* Footer */}
       <div className="border-t border-slate-800 px-6 py-5">
-        <div className="text-sm text-slate-300">Logged in as</div>
-
-        <div className="font-semibold mt-1">Yash Chaudhary</div>
-
-        <div className="text-xs text-slate-500 mt-1">
-          Business Technology Analyst
+        <div className="text-sm text-slate-300">
+          Logged in
         </div>
+
+        <div className="font-semibold mt-1">
+          Yash Chaudhary
+        </div>
+
+        <button
+          onClick={handleLogout}
+          className="mt-4 w-full flex items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium hover:bg-red-700 transition"
+        >
+          <LogOut size={16} />
+          Logout
+        </button>
       </div>
+
     </aside>
   );
 }

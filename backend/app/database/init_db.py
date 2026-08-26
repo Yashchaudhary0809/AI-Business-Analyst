@@ -1,5 +1,6 @@
 from app.database.database import Base, engine
 from app.models import sales
+from app.models.user import User
 
 
 def init_db():

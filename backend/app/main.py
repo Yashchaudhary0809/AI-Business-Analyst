@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import upload, dashboard, analytics, ai, reports
+from app.api import upload, dashboard, analytics, ai, reports, auth
 from app.api.dashboard import router as dashboard_router
 from app.api.upload import router as upload_router
 from app.config import settings
@@ -49,6 +49,7 @@ app.include_router(dashboard.router)
 app.include_router(analytics.router)
 app.include_router(ai.router)
 app.include_router(reports.router)
+app.include_router(auth.router)
 
 
 if __name__ == "__main__":
